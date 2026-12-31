@@ -20,12 +20,18 @@
       padding: 48px 20px 72px;
     }
     nav {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
+      gap: 14px 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(158px, 1fr));
       margin: 16px 0 36px;
     }
-    a { color: #126ed1; }
+    a { color: #095eb7; text-underline-offset: 3px; }
+    nav a { display: block; padding: 5px 0; }
+    code { overflow-wrap: anywhere; }
+    li + li { margin-top: 12px; }
+    section { scroll-margin-top: 24px; }
+    h2, h3 { line-height: 1.35; text-wrap: balance; }
+    :lang(ja), :lang(zh-Hans) { line-break: strict; }
     h1 {
       font-size: 32px;
       line-height: 1.2;
@@ -68,143 +74,144 @@
   </style>
 </head>
 <body>
-  <main>
-    <h1>VeloCopy Support and Privacy</h1>
-    <p>VeloCopy copies large local file batches between folders, SD cards, and external drives on Mac, then verifies the destination before reporting completion.</p>
-    <nav>
-      <a href="#support-en">English Support</a>
-      <a href="#privacy-en">English Privacy Policy</a>
-      <a href="#support-zh">中文支持</a>
-      <a href="#privacy-zh">中文隐私政策</a>
-      <a href="#support-ja">日本語サポート</a>
-      <a href="#privacy-ja">日本語プライバシーポリシー</a>
+  <main id="top">
+    <h1>VeloCopy</h1>
+    <nav aria-label="Languages">
+      <div lang="en"><a href="#support-en">English support</a><a href="#privacy-en">Privacy policy</a></div>
+      <div lang="zh-Hans"><a href="#support-zh">简体中文支持</a><a href="#privacy-zh">隐私政策</a></div>
+      <div lang="ja"><a href="#support-ja">日本語サポート</a><a href="#privacy-ja">プライバシーポリシー</a></div>
+      <div lang="fr"><a href="#support-fr">Assistance en français</a><a href="#privacy-fr">Politique de confidentialité</a></div>
     </nav>
+    <section id="support-en" lang="en">
+      <h2>VeloCopy 1.2 support</h2>
+      <p class="note"><strong>Keep the originals until verification finishes.</strong> If copying stops, or if a file was missing from an older copy, use the steps below while you still have the original files.</p>
+      <h3>Copy a card or folder</h3>
+      <p>Select files or folders and choose one destination folder outside the source. For a removable card, use a different physical drive. In Finder, you can also use “Copy with VeloCopy” followed by “Paste Here with VeloCopy”.</p>
+      <p>Close apps that are changing the source. Start the copy and leave both drives connected. Overall progress covers copying and verification. The speed and time left are for the current stage. The rate during readback measures verification.</p>
 
-    <section id="support-en">
-      <h2>English Support</h2>
-      <h3>Quick Start</h3>
+      <h3>Resume or complete an older copy</h3>
       <ol>
-        <li>Select one or more source files or folders, including media on an SD card or external drive.</li>
-        <li>Select a destination folder or drive.</li>
-        <li>Start the copy and follow file count, overall progress, speed, and estimated time remaining.</li>
-        <li>Wait for SHA-256 verification to finish before disconnecting either drive.</li>
+        <li>If you paused, choose Resume. After cancellation or an interruption, keep the hidden <code>.highspeedcopy-partial</code> folder intact. Wait for cancellation to finish before disconnecting a drive.</li>
+        <li>In 1.2, select the original items again and choose the <strong>same destination folder</strong>. If you copied <code>DCIM</code> into <code>Archive</code>, choose <code>Archive</code> again, one level above <code>Archive/DCIM</code>.</li>
+        <li>Start copying. VeloCopy rechecks reusable data, copies missing items and reads back existing files too. “Checking resumed files” can show a checking rate even when no new bytes are being written.</li>
       </ol>
+      <p>If a same-name item conflicts, keep both versions. Choose a new, empty destination to make a separate copy. A stopped job may already contain some verified files. Rerunning does not remove extra files or recover originals that are no longer available.</p>
 
-      <h3>Safely Eject a Source Drive</h3>
-      <p>When the source is a removable volume, you can enable “Eject source after verification.” VeloCopy requests a safe eject only after copying and verification complete successfully.</p>
+      <h3>What “Copy Complete” covers</h3>
+      <p>The scan includes hidden files, package contents and empty folders in your selection. For regular files, VeloCopy syncs writes, reopens the destination, checks for pages still in the system cache and reads back the data to compare SHA-256 checksums. If it can’t clear resident pages when necessary or perform a required check, it stops. It rescans the source and checks the matching destination items before reporting success. Symbolic links are checked as links.</p>
+      <p>This checks the selected files and folder structure. It does not certify extended attributes, resource forks, access control lists, the internal cache of a drive or the consistency of a library that is in use. Close the library first. If the drive lacks a required capability, try a different local drive.</p>
 
-      <h3>Destination Conflicts</h3>
-      <p>If the destination contains a same-name file with different contents, VeloCopy stops instead of silently overwriting it. Review the destination and start again after resolving the conflict.</p>
-
-      <h3>Contact Support</h3>
-      <p class="note">Email <a href="mailto:fengqve@qq.com">fengqve@qq.com</a>. Include the VeloCopy version and build, macOS version, Mac model, source and destination drive types, the screen where the issue occurred, and reproduction steps. Do not attach private files unless they are necessary and safe to share.</p>
+      <h3>When can I unplug the drive?</h3>
+      <p>Automatic ejection applies only to an eligible source after all checks pass. “Backup complete. The source is still mounted.” means the checks passed but the drive still needs to be ejected. Eject it in Finder and wait for macOS to finish. Eject the destination separately.</p>
+      <h3>Contact support</h3>
+      <p class="note">Email <a href="mailto:fengqve@qq.com">fengqve@qq.com</a> with the VeloCopy version and build, macOS version, Mac model, drive types, steps and any error message. Remove private paths and filenames. Please keep your footage private.</p>
     </section>
-
-    <section id="privacy-en">
-      <h2>English Privacy Policy</h2>
-      <p class="effective">Effective date: September 21, 2026</p>
-      <p>VeloCopy is designed without an account, advertising SDK, analytics SDK, tracking SDK, or VeloCopy-operated backend.</p>
-
-      <h3>Files and Folder Access</h3>
-      <p>VeloCopy accesses only files, folders, and removable volumes that you explicitly select or pass to it through supported Finder actions. This access is used to perform the copy, verify destination files, show file information, and optionally request a safe eject of the selected source volume.</p>
-
-      <h3>Data Stored on Your Mac</h3>
-      <p>VeloCopy may store local security-scoped bookmarks needed to continue a Finder copy-and-paste action. These bookmarks identify user-selected file locations and remain in the app's local storage. VeloCopy does not upload them.</p>
-
-      <h3>Data Collection</h3>
-      <p>VeloCopy does not collect, transmit, sell, or share your file contents, file names, folder paths, copy activity, or personal information. Copying and SHA-256 verification run locally on your Mac.</p>
-
-      <h3>Your Controls</h3>
-      <p>You choose every source and destination. You can cancel an active copy, disconnect a volume after the app reports that it is safe, and delete VeloCopy to remove its local app data.</p>
-
-      <h3>Contact</h3>
-      <p>For privacy questions, email <a href="mailto:fengqve@qq.com">fengqve@qq.com</a>.</p>
+    <section id="privacy-en" lang="en">
+      <h2>Privacy policy</h2>
+      <p class="effective">Effective September 21, 2026 · Local storage explained for version 1.2</p>
+      <p>VeloCopy uses no account, ads, analytics or tracking SDKs, or developer-operated backend. It works with the items you select or pass through Finder, the chosen destination and the volumes involved. Copying, thumbnail generation and verification run on your Mac.</p>
+      <p>Finder services can store local security-scoped bookmarks for your selections. The destination may contain temporary file data and a resume record with names, sizes, checksums and progress. Protect it like your originals. Uninstalling the app does not erase copies or temporary data on your drives.</p>
+      <p>VeloCopy does not send your files, names, paths, transfer activity or personal information to the developer or third parties, or sell that information. Any sync service you enable on a selected folder follows its own settings. You control your selections and can cancel a job. For privacy questions, email <a href="mailto:fengqve@qq.com">fengqve@qq.com</a>.</p>
+      <a href="#top">All languages</a>
     </section>
-
     <hr>
+    <section id="support-zh" lang="zh-Hans">
+      <h2>VeloCopy 1.2 使用帮助</h2>
+      <p class="note"><strong>校验完成前，请保留原件，不要清空卡。</strong>如果任务中断，或发现旧版副本少了文件，只要原件还在，可以按下方步骤重新核对和补拷。</p>
+      <h3>从卡或文件夹复制</h3>
+      <p>选中要拷的文件或文件夹，指定一个目标文件夹。目标应在来源目录之外。使用可移除的存储卡时，请选另一块物理盘。也可以在访达中先选「用 VeloCopy 复制」，再选「用 VeloCopy 粘贴到此处」。</p>
+      <p>先关闭正在修改素材的应用。开始后保持两端连接。总进度包含复制和校验，速度和剩余时间对应当前阶段。校验时显示的是回读速度。</p>
 
-    <section id="support-zh">
-      <h2>中文支持</h2>
-      <h3>快速使用</h3>
+      <h3>中断后续传，或补齐旧版副本</h3>
       <ol>
-        <li>选择一个或多个来源文件或文件夹，也可以选择 SD 卡或外置硬盘中的素材。</li>
-        <li>选择目标文件夹或硬盘。</li>
-        <li>开始复制，查看文件数量、总体进度、实时速度和预计剩余时间。</li>
-        <li>等待 SHA-256 校验完成，再断开来源盘或目标盘。</li>
+        <li>只是暂停了，点「继续」。如果取消过或意外中断，请保留隐藏暂存目录 <code>.highspeedcopy-partial</code>。取消时先等操作结束，再按系统提示推出设备。</li>
+        <li>用 1.2 重新选择原来的来源和<strong>同一个目标文件夹</strong>。例如之前把 <code>DCIM</code> 拷到 <code>归档</code>，这次仍选 <code>归档</code>，不要选里面的 <code>归档/DCIM</code>。</li>
+        <li>开始复制。VeloCopy 会检查可复用的数据，补拷缺项，已有的文件也会读回校验。看到「正在核对已有文件」时，显示的是核对速率，此时可能没有新增写入。</li>
       </ol>
+      <p>若同名文件存在冲突，请保留两份文件，可以改选一个空文件夹另存。中途停止的任务可能已有部分文件通过校验。重新复制不会删除目标里额外的文件，也无法找回原件已经丢失的内容。</p>
 
-      <h3>安全推出来源盘</h3>
-      <p>当来源是可移动磁盘时，可以开启“校验完成后推出来源”。只有复制和校验都成功完成后，VeloCopy 才会请求系统安全推出该磁盘。</p>
+      <h3>显示「复制完成」前，检查了什么？</h3>
+      <p>所选范围内的隐藏文件、包内文件和空目录都会纳入扫描。普通文件在写入并同步后，会从目标盘重新打开，检查系统缓存中的驻留页，读回内容并比对 SHA-256。若需要清除缓存页却无法确认已清除，或缺少必要的校验能力，任务会停止。完成前还会重扫来源，逐项核对目标。符号链接核对链接本身，不跟随链接。</p>
+      <p>校验覆盖所选文件的内容和目录结构。扩展属性、资源叉、访问控制列表、盘内缓存状态和正在使用的资料库的一致性都不在保证范围内。请先关闭资料库。若当前存储设备不支持必要操作，请尝试另一块本地盘。</p>
 
-      <h3>目标文件冲突</h3>
-      <p>如果目标位置存在同名但内容不同的文件，VeloCopy 会停止任务，而不会静默覆盖。请处理目标文件后重新开始。</p>
-
+      <h3>什么时候能拔卡？</h3>
+      <p>只有符合条件的来源盘才能在全部校验通过后自动推出。如果显示「备份完成，尚未弹出来源盘」，说明校验已通过，来源盘仍在使用。请在访达中手动推出，等系统确认后再拔卡。目标盘需要单独推出。</p>
       <h3>联系支持</h3>
-      <p class="note">请发送邮件至 <a href="mailto:fengqve@qq.com">fengqve@qq.com</a>，并附上 VeloCopy 版本与构建号、macOS 版本、Mac 型号、来源盘和目标盘类型、出现问题的页面及复现步骤。除非确有必要且适合分享，请不要附上私人文件。</p>
+      <p class="note">请发邮件至 <a href="mailto:fengqve@qq.com">fengqve@qq.com</a>，附上应用版本和构建号、macOS 版本、Mac 型号、两端设备类型、操作步骤和报错信息。请遮住私人路径和文件名，无需发送原片。</p>
     </section>
-
-    <section id="privacy-zh">
-      <h2>中文隐私政策</h2>
-      <p class="effective">生效日期：2026 年 9 月 21 日</p>
-      <p>VeloCopy 不包含账号、广告 SDK、分析 SDK、追踪 SDK，也没有接收用户数据的 VeloCopy 自有后台。</p>
-
-      <h3>文件与文件夹访问</h3>
-      <p>VeloCopy 只访问你明确选择，或通过受支持的 Finder 操作交给它的文件、文件夹和可移动磁盘。这些访问只用于执行复制、校验目标文件、显示文件信息，以及在你启用该选项后请求系统安全推出来源盘。</p>
-
-      <h3>保存在 Mac 上的数据</h3>
-      <p>VeloCopy 可能在本机保存完成 Finder 复制粘贴操作所需的安全作用域书签。这些书签用于识别用户选择的文件位置，只保存在 App 的本地存储中，不会上传。</p>
-
-      <h3>数据收集</h3>
-      <p>VeloCopy 不会收集、传输、出售或分享你的文件内容、文件名、文件夹路径、复制活动或个人信息。复制和 SHA-256 校验均在你的 Mac 本机完成。</p>
-
-      <h3>你的控制</h3>
-      <p>所有来源和目标都由你选择。你可以取消进行中的复制，在 App 报告可以安全断开后拔出磁盘，并可通过删除 VeloCopy 移除其本地 App 数据。</p>
-
-      <h3>联系我们</h3>
-      <p>隐私问题请联系 <a href="mailto:fengqve@qq.com">fengqve@qq.com</a>。</p>
+    <section id="privacy-zh" lang="zh-Hans">
+      <h2>隐私政策</h2>
+      <p class="effective">2026 年 9 月 21 日生效 · 补充 1.2 本地存储说明</p>
+      <p>VeloCopy 无需账号，不含广告、分析或跟踪 SDK，也没有由开发者运营的后端。应用只处理你选择或通过访达交给它的项目、指定的目标和相关卷。复制、缩略图生成和校验都在 Mac 上完成。</p>
+      <p>访达服务可在本机保存你所选位置的安全作用域书签。目标盘可能留有暂存内容和续传记录，包括文件名、大小、摘要和进度。请像保护原片一样保护这些数据。删除应用不会清除磁盘上的副本或暂存文件。</p>
+      <p>VeloCopy 不向开发者或第三方发送你的文件、文件名、路径、复制活动或个人信息，也不出售这些信息。如果你自行启用了文件夹同步服务，相关数据按该服务的设置处理。你可以选择来源和目标，随时取消任务。隐私问题请联系 <a href="mailto:fengqve@qq.com">fengqve@qq.com</a>。</p>
+      <a href="#top">全部语言</a>
     </section>
-
     <hr>
-
     <section id="support-ja" lang="ja">
-      <h2>日本語サポート</h2>
-      <h3>使い方</h3>
+      <h2>VeloCopy 1.2 サポート</h2>
+      <p class="note"><strong>検証が終わるまで、元のファイルを消さないでください。</strong>コピーが中断した場合や、旧バージョンでコピーしたファイルに抜けがあった場合は、原本が残っていれば次の手順で再確認できます。</p>
+      <h3>カードやフォルダからコピーする</h3>
+      <p>コピーするファイルやフォルダを選び、コピー元のフォルダの外に保存先を1か所指定します。メモリーカードからコピーする場合は、別の物理ドライブを選んでください。Finderのサービス「VeloCopyでコピー」と「VeloCopyでここにコピー」も使えます。</p>
+      <p>コピー元を変更するアプリを閉じ、両方のドライブを接続したまま開始してください。全体の進捗にはコピーと検証が含まれます。速度と残り時間は処理中の段階に対する目安です。検証中は読み戻しの速度を表示します。</p>
+
+      <h3>中断したコピーの再開と、旧バージョンでのコピー漏れの確認</h3>
       <ol>
-        <li>SDカードや外付けドライブ内の素材を含む、コピー元のファイルまたはフォルダを選びます。</li>
-        <li>保存先のフォルダまたはドライブを選びます。</li>
-        <li>コピーを開始し、ファイル数、進行状況、現在の速度、残り時間の目安を確認します。</li>
-        <li>SHA-256による検証が終わるまで、コピー元と保存先のドライブを取り外さないでください。</li>
+        <li>一時停止中は「再開」を選びます。キャンセルや中断の後は、非表示の一時フォルダ <code>.highspeedcopy-partial</code> をそのまま残してください。キャンセル処理が終わってからドライブを取り出します。</li>
+        <li>1.2で元の項目と<strong>同じ保存先フォルダ</strong>を選び直します。以前 <code>DCIM</code> を <code>撮影素材</code> にコピーした場合は、<code>撮影素材/DCIM</code> の1つ上の <code>撮影素材</code> を選んでください。</li>
+        <li>コピーを開始すると、再利用できるデータを確認し、不足分をコピーします。保存済みのファイルも読み直します。「再開したファイルを照合中」の速度は、新たな書き込みがないときの照合速度です。</li>
       </ol>
+      <p>同名のファイルが競合する場合は両方を残し、新しい空のフォルダに別途コピーしてください。処理が途中で止まっても、一部のファイルは検証済みの場合があります。再実行しても保存先だけにあるファイルは削除されません。原本が失われたファイルは復元できません。</p>
 
-      <h3>コピー元ドライブの取り出し</h3>
-      <p>コピー元が取り外し可能なドライブの場合は、「検証後に取り出す」を選べます。コピーと検証が正常に完了した後に、VeloCopyがシステムに安全な取り出しを要求します。</p>
+      <h3>「コピー完了」までに確認すること</h3>
+      <p>選択範囲の隠しファイル、パッケージ内のファイル、空のフォルダもスキャンします。通常のファイルは書き込みと同期の後、保存先で開き直します。システムのキャッシュに残るページを確認し、内容を読み戻してSHA-256で照合します。必要なキャッシュの無効化を確認できない場合や、必須の検証ができない場合は停止します。最後にコピー元を再スキャンし、保存先の各項目を確認します。シンボリックリンクはリンク先をたどらず、リンク自体を確認します。</p>
+      <p>検証の対象は選択したファイルの内容とフォルダ構成です。拡張属性、リソースフォーク、アクセス制御リスト、ドライブ内のキャッシュの状態、使用中のライブラリの整合性は保証しません。ライブラリは先に閉じてください。必要な機能が使えない場合は、別のローカルドライブでお試しください。</p>
 
-      <h3>保存先で同名ファイルが見つかった場合</h3>
-      <p>保存先に同名で内容が異なるファイルがあると、VeloCopyは上書きせずに停止します。保存先を確認して競合を解消してから、改めてコピーを開始してください。</p>
-
+      <h3>いつカードを抜けますか？</h3>
+      <p>自動取り出しは、すべての検証に合格した後、対応するコピー元に対してのみ行います。「バックアップが完了しました。コピー元はまだ取り出されていません。」と表示された場合、検証は完了しています。Finderで手動で取り出し、macOSで処理が済んでからカードを抜いてください。保存先のドライブは別途取り出してください。</p>
       <h3>お問い合わせ</h3>
-      <p class="note"><a href="mailto:fengqve@qq.com">fengqve@qq.com</a> 宛てにご連絡ください。VeloCopyのバージョンとビルド番号、macOSのバージョン、Macのモデル、コピー元と保存先のドライブの種類、問題が起きた画面、再現手順をお知らせください。必要かつ共有しても差し支えない場合を除き、個人のファイルは添付しないでください。</p>
+      <p class="note"><a href="mailto:fengqve@qq.com">fengqve@qq.com</a> 宛てに、アプリのバージョンとビルド番号、macOSのバージョン、Macの機種、両方のドライブの種類、操作手順とエラー内容をお知らせください。個人が特定できるパスやファイル名は隠し、撮影素材の送付はお控えください。</p>
     </section>
-
     <section id="privacy-ja" lang="ja">
-      <h2>日本語プライバシーポリシー</h2>
-      <p class="effective">発効日: 2026年9月21日</p>
-      <p>VeloCopyにはアカウント、広告SDK、解析SDK、追跡SDK、VeloCopyが運営するバックエンドはありません。</p>
+      <h2>プライバシーポリシー</h2>
+      <p class="effective">2026年9月21日発効 · 1.2のローカル保存について補足</p>
+      <p>VeloCopyはアカウントを必要とせず、広告・解析・追跡用のSDKや開発者が運営するサーバーを使用しません。選択した項目やFinderから渡された項目、指定した保存先と関連するボリュームを扱います。コピー、サムネイルの作成、検証はMac上で行います。</p>
+      <p>Finderのサービスは、選択した場所にアクセスするためのセキュリティスコープ付きブックマークをMac上に保存する場合があります。保存先には一時ファイルと、ファイル名、サイズ、チェックサム、進捗を含む再開用の記録が残ることがあります。原本と同様に管理してください。アプリを削除しても、ドライブ上のコピーや一時ファイルは消えません。</p>
+      <p>VeloCopyはファイルの内容、名前、パス、コピー履歴、個人情報を開発者や第三者に送信したり、販売したりしません。利用者が設定したフォルダの同期には、各サービスの設定が適用されます。コピー元と保存先はご自身で選び、処理をキャンセルできます。プライバシーに関するお問い合わせは <a href="mailto:fengqve@qq.com">fengqve@qq.com</a> までお願いします。</p>
+      <a href="#top">言語を選択</a>
+    </section>
+    <hr>
+    <section id="support-fr" lang="fr">
+      <h2>Assistance VeloCopy 1.2</h2>
+      <p class="note"><strong>Gardez les originaux jusqu’à la fin de la vérification.</strong> En cas d’interruption ou de fichier oublié par une ancienne version, vous pouvez reprendre les contrôles tant que vous disposez de la source.</p>
+      <h3>Copier une carte ou un dossier</h3>
+      <p>Sélectionnez les fichiers ou dossiers à copier et choisissez un dossier de destination en dehors du dossier source. Pour une carte mémoire, choisissez un autre disque physique. Dans le Finder, vous pouvez aussi utiliser « Copier avec VeloCopy », puis « Coller ici avec VeloCopy ».</p>
+      <p>Fermez les applications qui modifient les originaux. Lancez la copie et laissez les deux supports connectés. La progression globale inclut la copie et la vérification. Le débit et le temps restant concernent l’étape en cours. Pendant la vérification, le débit correspond à la relecture.</p>
 
-      <h3>ファイルとフォルダへのアクセス</h3>
-      <p>VeloCopyがアクセスするのは、ユーザーが明示的に選択した、または対応するFinder操作を通じて渡したファイル、フォルダ、取り外し可能なドライブです。このアクセスは、コピー、保存先ファイルの検証、ファイル情報の表示、ユーザーが選んだ場合のコピー元ドライブの安全な取り出しに使用します。</p>
+      <h3>Reprendre une copie ou compléter une ancienne sauvegarde</h3>
+      <ol>
+        <li>Après une pause, cliquez sur « Reprendre ». Si la copie a été annulée ou interrompue, gardez le dossier caché <code>.highspeedcopy-partial</code> intact. Attendez la fin de l’annulation avant d’éjecter un support.</li>
+        <li>Dans la version 1.2, sélectionnez les mêmes éléments et <strong>le même dossier de destination</strong>. Si vous aviez copié <code>DCIM</code> dans <code>Archives</code>, sélectionnez à nouveau <code>Archives</code>, le dossier qui contient <code>Archives/DCIM</code>.</li>
+        <li>Lancez la copie. VeloCopy contrôle les données réutilisables, copie ce qui manque et relit aussi les fichiers déjà présents. Pendant la « Vérification des fichiers repris », le débit affiché mesure le contrôle des données, même si rien de nouveau n’est écrit.</li>
+      </ol>
+      <p>En cas de conflit de noms, gardez les deux versions et choisissez un dossier vide pour faire une copie distincte. Si l’opération s’arrête, certains fichiers peuvent déjà avoir été vérifiés. Relancer la copie ne supprime pas les fichiers supplémentaires à destination et ne permet pas de récupérer des originaux perdus.</p>
 
-      <h3>Macに保存されるデータ</h3>
-      <p>Finderからのコピーと貼り付け操作を続けるために、セキュリティスコープ付きブックマークをMac内に保存する場合があります。これらはユーザーが選んだファイルの場所を指し、アプリのローカル領域に保存されます。アップロードは行いません。</p>
+      <h3>Que signifie « Copie terminée » ?</h3>
+      <p>L’analyse inclut les fichiers cachés, le contenu des paquets macOS et les dossiers vides de la sélection. Après écriture et synchronisation, VeloCopy rouvre chaque fichier ordinaire à destination, contrôle les pages encore présentes dans le cache système, relit le contenu et compare les empreintes SHA-256. Si l’invalidation des pages ne peut pas être confirmée lorsqu’elle est nécessaire, ou si un contrôle obligatoire est impossible, l’opération s’arrête. VeloCopy analyse à nouveau la source et vérifie les éléments correspondants à destination. Les liens symboliques sont vérifiés sans être suivis.</p>
+      <p>La vérification porte sur le contenu des fichiers sélectionnés et l’arborescence. Elle ne garantit pas la conservation des attributs étendus, des fourches de ressources ou des listes de contrôle d’accès, ni l’état du cache interne du disque ou la cohérence d’une photothèque ouverte. Fermez la photothèque avant de la copier. Si un support ne permet pas un contrôle obligatoire, essayez un autre disque local.</p>
 
-      <h3>データの収集</h3>
-      <p>VeloCopyは、ファイルの内容、名前、フォルダのパス、コピー履歴、個人情報を収集、送信、販売、共有しません。コピーとSHA-256検証はMac上で行います。</p>
-
-      <h3>ユーザーによる操作</h3>
-      <p>コピー元と保存先はユーザーが選びます。実行中のコピーはキャンセルできます。ドライブはアプリが安全に取り外せる状態を示してから取り外してください。VeloCopyを削除すると、アプリ内のローカルデータも削除できます。</p>
-
-      <h3>お問い合わせ</h3>
-      <p>プライバシーに関するお問い合わせは <a href="mailto:fengqve@qq.com">fengqve@qq.com</a> 宛てにお送りください。</p>
+      <h3>Quand puis-je retirer la carte ?</h3>
+      <p>L’éjection automatique concerne uniquement un support source compatible et intervient après la réussite de tous les contrôles. Le message « Copie terminée. Le volume source est toujours monté. » confirme que la vérification a réussi mais que vous devez encore éjecter le volume dans le Finder. Attendez la confirmation de macOS avant de le retirer. Éjectez le disque de destination séparément.</p>
+      <h3>Nous contacter</h3>
+      <p class="note">Écrivez à <a href="mailto:fengqve@qq.com">fengqve@qq.com</a>. Précisez la version et le numéro de build de VeloCopy, la version de macOS, le modèle du Mac, les supports utilisés, les étapes suivies et le message d’erreur. Masquez les noms et chemins privés. Il est inutile de joindre vos rushs.</p>
+    </section>
+    <section id="privacy-fr" lang="fr">
+      <h2>Politique de confidentialité</h2>
+      <p class="effective">Politique en vigueur depuis le 21 septembre 2026 · Traduction française et précisions sur le stockage local pour la version 1.2</p>
+      <p>VeloCopy ne nécessite aucun compte et n’utilise ni SDK publicitaire, d’analyse ou de suivi, ni serveur exploité par le développeur. L’application travaille avec les éléments sélectionnés ou transmis par le Finder, la destination choisie et les volumes concernés. La copie, la création des vignettes et la vérification ont lieu sur votre Mac.</p>
+      <p>Les services du Finder peuvent conserver sur votre Mac des signets d’accès sécurisé aux emplacements choisis. Le disque de destination peut contenir des fichiers temporaires et un journal de reprise avec les noms, tailles, empreintes et étapes de la copie. Protégez ces données comme les originaux. Désinstaller VeloCopy n’efface pas les copies ni les fichiers temporaires sur vos disques.</p>
+      <p>VeloCopy ne transmet au développeur ou à des tiers ni vos fichiers, ni leurs noms et chemins, ni l’historique de vos copies, ni vos données personnelles. L’application ne vend pas ces informations. Si vous activez un service de synchronisation pour un dossier, les réglages de ce service s’appliquent. Vous choisissez la source et la destination et pouvez annuler une copie. Pour toute question, écrivez à <a href="mailto:fengqve@qq.com">fengqve@qq.com</a>.</p>
+      <a href="#top">Toutes les langues</a>
     </section>
   </main>
 </body>
